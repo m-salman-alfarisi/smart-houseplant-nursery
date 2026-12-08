@@ -1,0 +1,6 @@
+# Wokwi Library Manager (https://docs.wokwi.com/guides/libraries)
+DHT sensor library
+Adafruit Unified Sensor
+RTClib
+BH1750
+Blynk

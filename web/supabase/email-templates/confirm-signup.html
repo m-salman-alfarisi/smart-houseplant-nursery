@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Akun Smart Houseplant Nursery</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F6FAF7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F6FAF7;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:540px;background-color:#FFFFFF;border:1px solid #DCEAE0;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(5,150,105,0.06);">
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#059669,#10B981);padding:28px 32px;text-align:center;">
+              <div style="display:inline-block;background-color:rgba(255,255,255,0.18);color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:0.6px;padding:6px 14px;border-radius:999px;margin-bottom:10px;">
+                SMART HOUSEPLANT NURSERY
+              </div>
+              <h1 style="margin:0;color:#FFFFFF;font-size:22px;font-weight:700;line-height:1.3;">
+                Selamat Datang! Konfirmasi Akun Anda
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:30px 32px;">
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#334155;">
+                Halo, terima kasih telah mendaftar di <strong>Smart Houseplant Nursery</strong> — platform pemantauan iklim mikro &amp; keamanan tangki air berbasis IoT untuk anggrek bulan dan tanaman hias rumahan Anda.
+              </p>
+              <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#475569;">
+                Klik tombol di bawah ini untuk memverifikasi alamat email <strong>{{ .Email }}</strong> dan langsung masuk ke dashboard Anda:
+              </p>
+
+              <!-- CTA Button -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center" style="padding:6px 0 24px;">
+                    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/dashboard"
+                       style="display:inline-block;background-color:#059669;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700;padding:14px 30px;border-radius:14px;box-shadow:0 4px 12px rgba(5,150,105,0.25);">
+                      Konfirmasi Email &amp; Masuk Dashboard
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Fallback URL -->
+              <div style="background-color:#F6FAF7;border:1px solid #E1ECE4;border-radius:12px;padding:14px 16px;margin-bottom:20px;">
+                <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:#065F46;">
+                  Tombol tidak berfungsi? Salin &amp; tempel tautan ini ke browser Anda:
+                </p>
+                <p style="margin:0;font-size:11px;word-break:break-all;color:#475569;">
+                  {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup&next=/dashboard
+                </p>
+              </div>
+
+              <p style="margin:0;font-size:12px;line-height:1.5;color:#64748B;">
+                Tautan ini berlaku untuk satu kali penggunaan. Jika Anda tidak merasa mendaftar di Smart Houseplant Nursery, silakan abaikan email ini.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="border-top:1px solid #E1ECE4;background-color:#FAFDFB;padding:18px 32px;text-align:center;">
+              <p style="margin:0;font-size:11px;color:#94A3B8;">
+                Smart Houseplant Nursery IoT • ESP32 • Wokwi • Blynk • Vercel &amp; Supabase
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

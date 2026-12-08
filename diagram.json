@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "author": "Kelompok Smart Orchid Nursery - Universitas Bina Darma",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -160,
+      "left": -150,
+      "attrs": {
+        "temperature": "28.5",
+        "humidity": "75.0"
+      }
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc1",
+      "top": -160,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -160,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soil_pot",
+      "top": -50,
+      "left": -170,
+      "attrs": {
+        "label": "SOIL MOISTURE"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "float_sw",
+      "top": 40,
+      "left": -160,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_pump",
+      "top": 20,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_fan",
+      "top": 120,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_lamp",
+      "top": 220,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pump",
+      "top": 15,
+      "left": 380,
+      "attrs": {
+        "color": "blue",
+        "label": "POMPA MIST"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pump",
+      "top": 65,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": 115,
+      "left": 380,
+      "attrs": {
+        "color": "green",
+        "label": "KIPAS DC"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 165,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_lamp",
+      "top": 215,
+      "left": 380,
+      "attrs": {
+        "color": "yellow",
+        "label": "LAMPU TANAM"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_lamp",
+      "top": 265,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 140,
+      "left": -150,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM AIR HABIS"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alarm",
+      "top": 195,
+      "left": -155,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC", "esp:3V3", "red", [ "v20", "h110" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v30", "h80" ] ],
+    [ "dht1:SDA", "esp:4", "cyan", [ "v40", "h270" ] ],
+
+    [ "rtc1:5V", "esp:5V", "red", [ "v25", "h-60" ] ],
+    [ "rtc1:GND", "esp:GND.2", "black", [ "v35", "h80" ] ],
+    [ "rtc1:SDA", "esp:21", "blue", [ "v45", "h100" ] ],
+    [ "rtc1:SCL", "esp:22", "orange", [ "v55", "h110" ] ],
+
+    [ "ldr1:VCC", "esp:3V3", "red", [ "v20", "h-220" ] ],
+    [ "ldr1:GND", "esp:GND.2", "black", [ "v30", "h-80" ] ],
+    [ "ldr1:AO", "esp:34", "purple", [ "v65", "h-240" ] ],
+
+    [ "soil_pot:VCC", "esp:3V3", "red", [ "v15", "h90" ] ],
+    [ "soil_pot:SIG", "esp:35", "brown", [ "v25", "h100" ] ],
+    [ "soil_pot:GND", "esp:GND.1", "black", [ "v35", "h110" ] ],
+
+    [ "float_sw:2", "esp:32", "magenta", [ "v0", "h110" ] ],
+    [ "float_sw:1", "esp:GND.1", "black", [ "v25", "h110" ] ],
+
+    [ "esp:33", "r_alarm:2", "red", [ "h-80", "v110" ] ],
+    [ "r_alarm:1", "led_alarm:A", "red", [ "v0" ] ],
+    [ "led_alarm:C", "esp:GND.1", "black", [ "v0", "h100" ] ],
+
+    [ "relay_pump:VCC", "esp:5V", "red", [ "h-25", "v160", "h-210" ] ],
+    [ "relay_pump:GND", "esp:GND.3", "black", [ "h-35", "v100" ] ],
+    [ "relay_pump:IN", "esp:26", "blue", [ "h-45", "v85", "h-210" ] ],
+    [ "relay_pump:COM", "esp:5V", "red", [ "h10", "v170", "h-370" ] ],
+    [ "relay_pump:NO", "r_pump:1", "blue", [ "h15", "v15" ] ],
+    [ "r_pump:2", "led_pump:A", "blue", [ "v0" ] ],
+    [ "led_pump:C", "esp:GND.3", "black", [ "v0", "h-250" ] ],
+
+    [ "relay_fan:VCC", "esp:5V", "red", [ "h-25", "v60", "h-210" ] ],
+    [ "relay_fan:GND", "esp:GND.3", "black", [ "h-35", "v0" ] ],
+    [ "relay_fan:IN", "esp:27", "green", [ "h-55", "v-5", "h-200" ] ],
+    [ "relay_fan:COM", "esp:5V", "red", [ "h10", "v70", "h-370" ] ],
+    [ "relay_fan:NO", "r_fan:1", "green", [ "h15", "v15" ] ],
+    [ "r_fan:2", "led_fan:A", "green", [ "v0" ] ],
+    [ "led_fan:C", "esp:GND.3", "black", [ "v0", "h-250" ] ],
+
+    [ "relay_lamp:VCC", "esp:5V", "red", [ "h-25", "v-40", "h-210" ] ],
+    [ "relay_lamp:GND", "esp:GND.3", "black", [ "h-35", "v-100" ] ],
+    [ "relay_lamp:IN", "esp:25", "gold", [ "h-65", "v-125", "h-190" ] ],
+    [ "relay_lamp:COM", "esp:5V", "red", [ "h10", "v-30", "h-370" ] ],
+    [ "relay_lamp:NO", "r_lamp:1", "gold", [ "h15", "v15" ] ],
+    [ "r_lamp:2", "led_lamp:A", "gold", [ "v0" ] ],
+    [ "led_lamp:C", "esp:GND.3", "black", [ "v0", "h-250" ] ]
+  ],
+  "dependencies": {}
+}

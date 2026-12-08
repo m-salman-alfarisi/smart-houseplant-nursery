@@ -1,0 +1,6 @@
+[wokwi]
+version = 1
+# Jika menggunakan Wokwi for VS Code + Arduino CLI / PlatformIO,
+# arahkan firmware dan elf ke hasil build proyek Anda.
+firmware = "build/sketch.ino.bin"
+elf = "build/sketch.ino.elf"
