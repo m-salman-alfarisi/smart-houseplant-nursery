@@ -52,6 +52,7 @@ interface NurseryDashboardClientProps {
   initialDemoMode: boolean;
   userEmail: string | null;
   supabaseReady: boolean;
+  initialNotice?: string | null;
 }
 
 type ActiveTab = "dashboard" | "devices" | "logs";
@@ -60,6 +61,7 @@ export function NurseryDashboardClient({
   initialDemoMode,
   userEmail,
   supabaseReady,
+  initialNotice = null,
 }: NurseryDashboardClientProps) {
   const router = useRouter();
   const [isDemo] = useState(initialDemoMode);
@@ -98,8 +100,14 @@ export function NurseryDashboardClient({
 
   const showToast = useCallback((type: "ok" | "err", text: string) => {
     setToast({ type, text });
-    setTimeout(() => setToast(null), 3800);
+    setTimeout(() => setToast(null), 4500);
   }, []);
+
+  useEffect(() => {
+    if (initialNotice) {
+      showToast("ok", initialNotice);
+    }
+  }, [initialNotice, showToast]);
 
   // Load real devices from Supabase via API Proxy
   const loadRealDevices = useCallback(async () => {

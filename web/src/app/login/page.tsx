@@ -133,7 +133,7 @@ function LoginFormContent() {
           }
           throw error;
         }
-        router.push("/dashboard");
+        router.push("/dashboard?welcome=1");
         router.refresh();
       } else if (mode === "register") {
         if (password !== confirmPassword) {
@@ -150,6 +150,17 @@ function LoginFormContent() {
           },
         });
         if (error) throw error;
+
+        // Jika email sudah terdaftar sebelumnya (termasuk lewat Google),
+        // Supabase mengembalikan identities kosong tanpa mengirim email baru
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          setMessage({
+            type: "err",
+            text: "Email ini sudah terdaftar (termasuk jika sebelumnya login lewat Google). Silakan langsung Masuk Akun atau klik Masuk dengan Google.",
+          });
+          setMode("login");
+          return;
+        }
 
         // Jika Supabase Confirm Email dimatikan, session langsung terbentuk -> langsung ke dashboard
         if (data.session) {
