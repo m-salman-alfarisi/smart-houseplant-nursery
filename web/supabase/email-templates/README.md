@@ -6,9 +6,8 @@ Agar email **Konfirmasi Akun**, **Lupa Password**, dan **Login Magic Link** tamp
 Buka **Supabase Dashboard → Authentication → URL Configuration**:
 - **Site URL:**
   `https://smart-houseplant-nursery.vercel.app`
-- **Redirect URLs** (tambahkan keduanya):
+- **Redirect URLs** (tambahkan):
   - `https://smart-houseplant-nursery.vercel.app/**`
-  - `http://localhost:3000/**`
 
 ## 2. Pasang Template Email Bahasa Indonesia
 Buka **Supabase Dashboard → Authentication → Email Templates**:

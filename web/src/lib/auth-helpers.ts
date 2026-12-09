@@ -1,3 +1,9 @@
+export const PRODUCTION_SITE_URL = "https://smart-houseplant-nursery.vercel.app";
+
+export function getSiteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_SITE_URL).replace(/\/+$/, "");
+}
+
 export function safeNextPath(raw: string | null, fallback = "/dashboard"): string {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
     return fallback;

@@ -16,7 +16,7 @@ import {
   User,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { translateAuthError } from "@/lib/auth-helpers";
+import { getSiteUrl, translateAuthError } from "@/lib/auth-helpers";
 import { createClient } from "@/lib/supabase/client";
 
 type AuthMode = "login" | "register" | "forgot" | "verify_sent";
@@ -60,7 +60,7 @@ function LoginFormContent() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+          redirectTo: `${getSiteUrl()}/auth/callback?next=/dashboard`,
           queryParams: {
             prompt: "select_account",
           },
@@ -85,12 +85,12 @@ function LoginFormContent() {
     setMessage(null);
     try {
       const supabase = createClient();
-      const origin = window.location.origin;
+      const siteUrl = getSiteUrl();
       const { error } = await supabase.auth.resend({
         type: "signup",
         email: email.trim(),
         options: {
-          emailRedirectTo: `${origin}/auth/callback?next=/dashboard?verified=1`,
+          emailRedirectTo: `${siteUrl}/auth/callback?next=/dashboard?verified=1`,
         },
       });
       if (error) throw error;
@@ -119,7 +119,7 @@ function LoginFormContent() {
 
     try {
       const supabase = createClient();
-      const origin = window.location.origin;
+      const siteUrl = getSiteUrl();
       const cleanEmail = email.trim();
 
       if (mode === "login") {
@@ -146,7 +146,7 @@ function LoginFormContent() {
             data: {
               full_name: fullName.trim() || undefined,
             },
-            emailRedirectTo: `${origin}/auth/callback?next=/dashboard?verified=1`,
+            emailRedirectTo: `${siteUrl}/auth/callback?next=/dashboard?verified=1`,
           },
         });
         if (error) throw error;
@@ -162,7 +162,7 @@ function LoginFormContent() {
         setMode("verify_sent");
       } else if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-          redirectTo: `${origin}/auth/callback?next=/reset-password`,
+          redirectTo: `${siteUrl}/auth/callback?next=/reset-password`,
         });
         if (error) throw error;
         setMessage({
